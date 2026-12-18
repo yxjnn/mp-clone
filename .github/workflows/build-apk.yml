@@ -1,0 +1,37 @@
+name: Build MP Clone APK
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure Expo
+        run: npx expo-sdk version 2>/dev/null || npm install expo@latest
+
+      - name: Install Expo CLI
+        run: npm install expo-cli --save-dev
+
+      - name: Build Android APK
+        run: npx expo run:android --no-prompt --terminals 2>&1 | tail -50
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mp-clone-apk
+          path: mp-clone/android/app/*.apk
