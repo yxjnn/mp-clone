@@ -45,13 +45,13 @@ export default function LibraryScreen({ navigation }) {
       </View>
 
       <View style={styles.filters}>
-        <TouchableOpacity onPress={() => setFilter('all')} style={filterStyle(filter === 'all')}>
+        <TouchableOpacity onPress={() => setFilter('all')} style={[styles.filterStyle, filter === 'all' && styles.filterActive]}>
           <Text style={styles.filterText}>All</Text>
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => setFilter('watched')} style={filterStyle(filter === 'watched')}>
+        <TouchableOpacity onPress={() => setFilter('watched')} style={[styles.filterStyle, filter === 'watched' && styles.filterActive]}>
           <Text style={styles.filterText}>Watched</Text>
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => setFilter('unwatched')} style={filterStyle(filter === 'unwatched')}>
+        <TouchableOpacity onPress={() => setFilter('unwatched')} style={[styles.filterStyle, filter === 'unwatched' && styles.filterActive]}>
           <Text style={styles.filterText}>Unwatched</Text>
         </TouchableOpacity>
       </View>
@@ -99,7 +99,8 @@ const styles = StyleSheet.create({
     borderBottomColor: '#3a3a3c',
   },
   filterStyle: {
-    padding: 8 16,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
     borderRadius: 4,
     marginRight: 8,
   },

@@ -1,8 +1,7 @@
-import 'react-native-gesture-handler/jsc';
+import 'react-native-gesture-handler';
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import { useFonts, Roboto } from '@expo-vector-icons';
 
 import HomeScreen from './screens/HomeScreen';
 import PlaybackScreen from './screens/PlaybackScreen';
@@ -15,11 +14,6 @@ import ProfileScreen from './screens/ProfileScreen';
 const Stack = createStackNavigator();
 
 export default function App() {
-  const [fonts] = useFonts({
-    Roboto: '/fonts/Roboto.ttf',
-    RobotoBold: '/fonts/Roboto-Bold.ttf',
-  });
-
   return (
     <NavigationContainer>
       <Stack.Navigator

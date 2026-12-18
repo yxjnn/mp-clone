@@ -4,9 +4,9 @@ import { useNavigation } from '@react-navigation/native';
 
 export default function HomeScreen({ navigation }) {
   const [videos, setVideos] = useState([
-    { id: '1', title: 'Intro to React', thumbnail: require('../assets/placeholder.svg'), duration: '10:32' },
-    { id: '2', title: 'Tailwind CSS Basics', thumbnail: require('../assets/placeholder.svg'), duration: '15:45' },
-    { id: '3', title: 'JavaScript Tips', thumbnail: require('../assets/placeholder.svg'), duration: '8:20' },
+    { id: '1', title: 'Intro to React', thumbnail: require('../assets/icon.png'), duration: '10:32' },
+    { id: '2', title: 'Tailwind CSS Basics', thumbnail: require('../assets/icon.png'), duration: '15:45' },
+    { id: '3', title: 'JavaScript Tips', thumbnail: require('../assets/icon.png'), duration: '8:20' },
   ]);
 
   const renderVideo = ({ item }) => (

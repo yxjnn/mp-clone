@@ -42,17 +42,17 @@ export default function SearchScreen({ navigation }) {
           placeholder="Search videos..."
           value={query}
           onChangeText={setQuery}
-          style={inputStyle}
+          style={styles.inputStyle}
           onSubmitEditing={handleSearchPress}
           returnKeyType="search"
         />
-        <TouchableOpacity onPress={handleSearchPress} style={clearBtn}>
-          <Text style={clearBtnText}>✕</Text>
+        <TouchableOpacity onPress={handleSearchPress} style={styles.clearBtn}>
+          <Text style={styles.clearBtnText}>✕</Text>
         </TouchableOpacity>
       </View>
 
       {filteredVideos.length === 0 && query.trim().length > 0 ? (
-        <Text style={styles.noResults}>No videos found matching "<Text style={resultsQuery}>{query}</Text>".</Text>
+        <Text style={styles.noResults}>No videos found matching "{query}".</Text>
       ) : null}
 
       <FlatList
@@ -77,7 +77,9 @@ export default function SearchScreen({ navigation }) {
 
       {filter !== 'all' && (
         <View style={styles.filterPill}>
-          Showing {filteredVideos.length} of {displayedVideos.length} videos (filtered by {filter})
+          <Text style={styles.filterPillText}>
+            Showing {filteredVideos.length} of {displayedVideos.length} videos (filtered by {filter})
+          </Text>
         </View>
       )}
     </ScrollView>
@@ -100,7 +102,8 @@ const styles = StyleSheet.create({
     height: 40,
     backgroundColor: '#1a1a1a',
     borderRadius: 20,
-    padding: 0 16,
+    paddingVertical: 0,
+    paddingHorizontal: 16,
     color: '#f5f5f5',
     fontSize: 14,
   },
@@ -122,6 +125,16 @@ const styles = StyleSheet.create({
     fontSize: 14,
     margin: 24,
     textAlign: 'center',
+  },
+  filterPill: {
+    margin: 16,
+    padding: 8,
+    borderRadius: 4,
+    backgroundColor: '#1a1a1a',
+  },
+  filterPillText: {
+    color: '#8c8c8e',
+    fontSize: 12,
   },
   videoCard: {
     backgroundColor: '#1a1a1a',

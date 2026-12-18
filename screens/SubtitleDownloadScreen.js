@@ -154,7 +154,8 @@ const styles = StyleSheet.create({
     marginRight: 4,
   },
   downloadButton: {
-    padding: 4 8,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
     backgroundColor: '#ff9800',
     borderRadius: 4,
   },
@@ -174,7 +175,8 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   cancelButton: {
-    padding: 8 16,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
     backgroundColor: '#2a2a2c',
     borderRadius: 4,
   },
@@ -189,11 +191,12 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   retryButton: {
-    padding: 8 16,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
     backgroundColor: '#ff9800',
     borderRadius: 4,
-    margin: 16 auto,
-    display: 'block',
+    margin: 16,
+    alignSelf: 'center',
   },
   retryText: {
     color: '#000',

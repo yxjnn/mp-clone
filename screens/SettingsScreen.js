@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Switch } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 
 export default function SettingsScreen({ navigation }) {
   const [theme, setTheme] = useState('system');
   const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
   const [subtitleLanguage, setSubtitleLanguage] = useState('automatic');
-  const navigationObj = useNavigation();
 
   const handleSave = () => {
     // Save preferences - in a real app, this would persist to storage
@@ -37,51 +35,55 @@ export default function SettingsScreen({ navigation }) {
     <View style={styles.container}>
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Theme</Text>
-        {themes.map(({ value, label }) => (
-          <TouchableOpacity
-            key={value}
-            onPress={() => setTheme(value)}
-            style={themeStyle(value)}
-          >
-            <Text style={themeTextStyle(value)}>{label}</Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Playback speed</Text>
-        {playbackSpeeds.map(({ value, label }) => (
-          <TouchableOpacity
-            key={value}
-            onPress={() => setPlaybackSpeed(value)}
-            style={speedStyle(value)}
-          >
-            <Text style={speedTextStyle(value)}>{label}</Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Subtitle language</Text>
-        <View style={languageStyle}>
-          {subtitleLanguages.map(({ value, label }) => (
+        <View style={styles.row}>
+          {themes.map(({ value, label }) => (
             <TouchableOpacity
               key={value}
-              onPress={() => setSubtitleLanguage(value)}
-              style={languageItemStyle(value)}
+              onPress={() => setTheme(value)}
+              style={[styles.option, theme === value && styles.optionActive]}
             >
-              <Text style={languageTextStyle(value)}>{label}</Text>
+              <Text style={[styles.optionText, theme === value && styles.optionTextActive]}>{label}</Text>
             </TouchableOpacity>
           ))}
         </View>
       </View>
 
       <View style={styles.section}>
-        <TouchableOpacity onPress={handleSave} style={saveBtn}>
-          <Text style={saveBtnText}>Save preferences</Text>
+        <Text style={styles.sectionTitle}>Playback speed</Text>
+        <View style={styles.row}>
+          {playbackSpeeds.map(({ value, label }) => (
+            <TouchableOpacity
+              key={value}
+              onPress={() => setPlaybackSpeed(value)}
+              style={[styles.option, playbackSpeed === value && styles.optionActive]}
+            >
+              <Text style={[styles.optionText, playbackSpeed === value && styles.optionTextActive]}>{label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Subtitle language</Text>
+        <View style={styles.row}>
+          {subtitleLanguages.map(({ value, label }) => (
+            <TouchableOpacity
+              key={value}
+              onPress={() => setSubtitleLanguage(value)}
+              style={[styles.option, subtitleLanguage === value && styles.optionActive]}
+            >
+              <Text style={[styles.optionText, subtitleLanguage === value && styles.optionTextActive]}>{label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <TouchableOpacity onPress={handleSave} style={styles.saveBtn}>
+          <Text style={styles.saveBtnText}>Save preferences</Text>
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={cancelBtn}>
-          <Text style={cancelBtnText}>Cancel</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.cancelBtn}>
+          <Text style={styles.cancelBtnText}>Cancel</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -104,20 +106,27 @@ const styles = StyleSheet.create({
     color: '#f5f5f5',
     marginBottom: 12,
   },
-  languageStyle: {
+  row: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    flexWrap: 'wrap',
     padding: 4,
   },
-  languageItemStyle: {
-    padding: 4 8,
+  option: {
+    paddingVertical: 4,
+    paddingHorizontal: 8,
     borderRadius: 4,
     margin: 2,
-    backgroundColor: theme === 'system' || theme === 'dark' ? '#2a2a2c' : '#3a3a3c',
+    backgroundColor: '#2a2a2c',
   },
-  languageTextStyle: {
+  optionActive: {
+    backgroundColor: '#ff9800',
+  },
+  optionText: {
     color: '#f5f5f5',
     fontSize: 12,
+  },
+  optionTextActive: {
+    color: '#000',
   },
   saveBtn: {
     padding: 12,
@@ -142,24 +151,4 @@ const styles = StyleSheet.create({
     color: '#8c8c8e',
     fontSize: 14,
   },
-  themeStyle: (selected) => ({
-    padding: 8,
-    borderRadius: 4,
-    marginRight: 4,
-    backgroundColor: selected === theme ? '#ff9800' : 'transparent',
-  }),
-  themeTextStyle: (selected) => ({
-    color: selected === theme ? '#000' : '#f5f5f5',
-    fontSize: 12,
-  },
-  speedStyle: (selected) => ({
-    padding: 4 8,
-    borderRadius: 4,
-    marginRight: 4,
-    backgroundColor: playbackSpeed === selected ? '#ff9800' : 'transparent',
-  }),
-  speedTextStyle: (selected) => ({
-    color: playbackSpeed === selected ? '#000' : '#f5f5f5',
-    fontSize: 12,
-  }),
 });

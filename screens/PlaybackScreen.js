@@ -1,53 +1,49 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList, StyleSheet, ScrollView, Alert, Dimensions } from 'react-native';
-import { Icon } from '@expo-vector-icons';
+import { View, Text, TouchableOpacity, FlatList, StyleSheet, ScrollView, Image } from 'react-native';
 
 export default function PlaybackScreen({ route, navigation }) {
   const { id } = route.params;
-  const [video playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(true);
   const [subtitleLanguage, setSubtitleLanguage] = useState('automatic');
   const [progress, setProgress] = useState(0);
-  const { width } = Dimensions.get('window');
+  const [speed, setSpeed] = useState(1);
 
   const videos = [
-    { id: '1', title: 'Intro to React', source: require('../assets/placeholder.svg'), duration: '10:32' },
-    { id: '2', title: 'Tailwind CSS Basics', source: require('../assets/placeholder.svg'), duration: '15:45' },
-    { id: '3', title: 'JavaScript Tips', source: require('../assets/placeholder.svg'), duration: '8:20' },
+    { id: '1', title: 'Intro to React', source: require('../assets/icon.png'), duration: '10:32' },
+    { id: '2', title: 'Tailwind CSS Basics', source: require('../assets/icon.png'), duration: '15:45' },
+    { id: '3', title: 'JavaScript Tips', source: require('../assets/icon.png'), duration: '8:20' },
   ];
 
-  const video = videos.find(v => v.id === id);
+  const video = videos.find(v => v.id === id) || videos[0];
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-      <Icon name="arrow-left" size={24} color="#8c8c8e" />
-    </TouchableOpacity>
+          <Text style={styles.backIcon}>‹</Text>
+        </TouchableOpacity>
         <Text style={styles.headerTitle}>{video ? video.title : 'Video'}</Text>
         <Text style={styles.headerSubtitle}>MP</Text>
       </View>
 
       <View style={styles.player}>
-        <Image
-          source={video.source}
-          style={styles.video}
-          resizeMode="cover"
-        />
-        <View style={controls}>
-          <TouchableOpacity onPress={() => setPlaying(!playing)} style={playBtn}>
-            <Icon name={playing ? 'pause' : 'play'} size={36} color="#fff" />
+        <Image source={video.source} style={styles.videoImage} resizeMode="cover" />
+        <View style={styles.playerActions}>
+          <TouchableOpacity onPress={() => navigation.navigate('Library')} style={styles.actionBtn}>
+            <Text style={styles.actionIcon}>▦</Text>
           </TouchableOpacity>
-          <View style={progressBar}>
-            <View style={{ width: progress, height: 4, backgroundColor: '#ff9800' }} />
-          </View>
-          <Text style={progressText}>{Math.round(progress)}%</Text>
+          <TouchableOpacity onPress={() => navigation.navigate('Settings')} style={styles.actionBtn}>
+            <Text style={styles.actionIcon}>⚙</Text>
+          </TouchableOpacity>
         </View>
-          <TouchableOpacity onPress={() => navigation.navigate('Library')} style={btnStyle}>
-            <Icon name="grid" size={20} color="#fff" />
+        <View style={styles.controls}>
+          <TouchableOpacity onPress={() => setPlaying(p => !p)} style={styles.playBtn}>
+            <Text style={styles.playIcon}>{playing ? '⏸' : '▶'}</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => navigation.navigate('Settings')} style={btnStyle}>
-            <Icon name="settings" size={20} color="#fff" />
-          </TouchableOpacity>
+          <View style={styles.progressBar}>
+            <View style={{ width: `${progress}%`, height: 4, backgroundColor: '#ff9800' }} />
+          </View>
+          <Text style={styles.progressText}>{Math.round(progress)}%</Text>
         </View>
       </View>
 
@@ -55,33 +51,33 @@ export default function PlaybackScreen({ route, navigation }) {
         <Text style={styles.subtitleLabel}>Subtitles</Text>
         <FlatList
           data={['automatic', 'english', 'spanish', 'french']}
-          keyExtractor={(item, index) => item}
+          keyExtractor={(item) => item}
+          scrollEnabled={false}
           renderItem={({ item }) => (
             <TouchableOpacity
-              style={subStyles(item === subtitleLanguage)}
+              style={[styles.subBtn, item === subtitleLanguage && styles.subBtnActive]}
               onPress={() => setSubtitleLanguage(item)}
             >
-              <Text style={subTitleStyle}>{item}</Text>
+              <Text style={[styles.subTitleStyle, item === subtitleLanguage && styles.subTitleActive]}>
+                {item}
+              </Text>
             </TouchableOpacity>
           )}
         />
       </View>
 
       <View style={styles.speedSection}>
-        <Text style={styles.speedLabel}>Speed</Text>
-        <View style={speedButtons}>
-          <TouchableOpacity onPress={() => setProgress((progress) => Math.max(0, progress - 0.5))} style={speedBtn}>
-            <Text style={speedText}>0.5x</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={} style={[speedBtn, { backgroundColor: '#ff9800' }]}>
-            <Text style={speedText}>1x</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => setProgress((progress) => Math.min(2, progress + 0.5))} style={speedBtn}>
-            <Text style={speedText}>1.5x</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => setProgress(2)} style={speedBtn}>
-            <Text style={speedText}>2x</Text>
-          </TouchableOpacity>
+        <Text style={styles.speedLabel}>Speed ({speed}x)</Text>
+        <View style={styles.speedButtons}>
+          {[0.5, 1, 1.5, 2].map(value => (
+            <TouchableOpacity
+              key={value}
+              onPress={() => setSpeed(value)}
+              style={[styles.speedBtn, speed === value && styles.speedBtnActive]}
+            >
+              <Text style={styles.speedText}>{value}x</Text>
+            </TouchableOpacity>
+          ))}
         </View>
       </View>
     </ScrollView>
@@ -101,6 +97,11 @@ const styles = StyleSheet.create({
     borderBottomColor: '#3a3a3c',
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
+  backIcon: {
+    color: '#f5f5f5',
+    fontSize: 28,
+    marginRight: 8,
+  },
   headerTitle: {
     color: '#f5f5f5',
     fontSize: 18,
@@ -113,17 +114,26 @@ const styles = StyleSheet.create({
   },
   player: {
     backgroundColor: '#000',
-    flex: 1,
   },
-  video: {
+  videoImage: {
     width: '100%',
-    height: Dimensions.get('window').height * 0.5,
+    height: 220,
+  },
+  playerActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    paddingHorizontal: 16,
+    paddingTop: 8,
+  },
+  actionBtn: {
+    padding: 8,
+    marginLeft: 8,
+  },
+  actionIcon: {
+    color: '#fff',
+    fontSize: 20,
   },
   controls: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
     backgroundColor: 'rgba(0,0,0,0.8)',
     padding: 16,
     flexDirection: 'row',
@@ -138,6 +148,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  playIcon: {
+    color: '#fff',
+    fontSize: 20,
+  },
   progressBar: {
     width: '60%',
     height: 4,
@@ -150,9 +164,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginLeft: 16,
   },
-  btnStyle: {
-    color: '#fff',
-  },
   subtitleSection: {
     padding: 16,
     borderBottomWidth: 1,
@@ -163,6 +174,23 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#f5f5f5',
     marginBottom: 8,
+  },
+  subBtn: {
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    borderRadius: 4,
+    marginBottom: 4,
+    backgroundColor: '#2a2a2c',
+  },
+  subBtnActive: {
+    backgroundColor: '#ff9800',
+  },
+  subTitleStyle: {
+    fontSize: 12,
+    color: '#8c8c8e',
+  },
+  subTitleActive: {
+    color: '#000',
   },
   speedSection: {
     padding: 16,
@@ -185,16 +213,12 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: '#2a2a2c',
   },
+  speedBtnActive: {
+    backgroundColor: '#ff9800',
+  },
   speedText: {
     color: '#f5f5f5',
     fontSize: 10,
     textAlign: 'center',
-  },
-  subStyles: {
-    selected: { color: '#ff9800' },
-    notSelected: { color: '#8c8c8e' },
-  },
-  subTitleStyle: {
-    fontSize: 12,
   },
 });

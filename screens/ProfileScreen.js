@@ -16,7 +16,7 @@ export default function ProfileScreen({ navigation }) {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.profileHeader}>
-        <Image source={require('../assets/placeholder.svg')} style={styles.avatar} />
+        <Image source={require('../assets/icon.png')} style={styles.avatar} />
         <View style={styles.avatarDetails}>
           <Text style={styles.username}>{name}</Text>
           <Text style={styles.userEmail}>{email}</Text>
@@ -134,14 +134,16 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   cancelButton: {
-    padding: 6 12,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
     backgroundColor: '#2a2a2c',
     borderRadius: 4,
     marginRight: 8,
     flex: 1,
   },
   saveButton: {
-    padding: 6 12,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
     backgroundColor: '#ff9800',
     borderRadius: 4,
     marginLeft: 8,
@@ -174,13 +176,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   editButton: {
-    padding: 8 16,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
     backgroundColor: 'transparent',
     borderWidth: 1,
     borderColor: '#ff9800',
     borderRadius: 4,
-    color: '#ff9800',
-    margin: 16 0,
+    marginVertical: 16,
   },
   editText: {
     color: '#ff9800',
@@ -189,13 +191,13 @@ const styles = StyleSheet.create({
   divider: {
     height: 1,
     backgroundColor: '#3a3a3c',
-    margin: 16 0,
+    marginVertical: 16,
   },
   logoutButton: {
     padding: 12,
     backgroundColor: '#ff3b30',
     borderRadius: 4,
-    margin: 16 0,
+    marginVertical: 16,
   },
   logoutText: {
     color: '#fff',
