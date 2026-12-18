@@ -3,8 +3,7 @@ name: Build MP Clone APK
 on:
   push:
     branches: [master, main]
-  pull_request:
-    branches: [master, main]
+  workflow_dispatch:
 
 jobs:
   build-apk:
@@ -16,22 +15,30 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 22
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Configure Expo
-        run: npx expo-sdk version 2>/dev/null || npm install expo@latest
+      - name: Generate native Android project
+        run: npx expo prebuild --platform android --no-install
 
-      - name: Install Expo CLI
-        run: npm install expo-cli --save-dev
-
-      - name: Build Android APK
-        run: npx expo run:android --no-prompt --terminals 2>&1 | tail -50
+      - name: Build release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: mp-clone-apk
-          path: mp-clone/android/app/*.apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
