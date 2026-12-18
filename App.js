@@ -9,6 +9,7 @@ import PlaybackScreen from './screens/PlaybackScreen';
 import LibraryScreen from './screens/LibraryScreen';
 import SearchScreen from './screens/SearchScreen';
 import SettingsScreen from './screens/SettingsScreen';
+import SubtitleDownloadScreen from './screens/SubtitleDownloadScreen';
 
 const Stack = createStackNavigator();
 
@@ -31,6 +32,7 @@ export default function App() {
         <Stack.Screen name="Library" component={LibraryScreen} />
         <Stack.Screen name="Search" component={SearchScreen} />
         <Stack.Screen name="Settings" component={SettingsScreen} />
+        <Stack.Screen name="SubtitleDownload" component={SubtitleDownloadScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
