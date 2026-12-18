@@ -18,5 +18,19 @@
     "ios": "expo start --ios",
     "web": "expo start --web"
   },
-  "private": true
+  "private": true,
+  "description": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yxjnn/mp-clone.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/yxjnn/mp-clone/issues"
+  },
+  "homepage": "https://github.com/yxjnn/mp-clone#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
 }
